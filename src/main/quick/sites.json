@@ -1,0 +1,11 @@
+[
+  { "url": "https://github.com", "names": ["гитхаб", "гитзаб", "гитхап", "гитхуб", "гит хаб", "git hub", "github"] },
+  { "url": "https://www.youtube.com", "names": ["ютуб", "ютюб", "ю туб", "youtube", "you tube"] },
+  { "url": "https://www.google.com", "names": ["гугл", "google"] },
+  { "url": "https://ru.wikipedia.org", "names": ["википедия", "вики", "wikipedia"] },
+  { "url": "https://web.telegram.org", "names": ["телеграм веб", "телеграм в браузере", "telegram web"] },
+  { "url": "https://mail.google.com", "names": ["почта", "джимейл", "gmail"] },
+  { "url": "https://translate.google.com", "names": ["переводчик", "гугл переводчик"] },
+  { "url": "https://www.google.com/maps", "names": ["карты", "гугл карты"] },
+  { "url": "https://adsmanager.facebook.com", "names": ["адс менеджер", "эдс менеджер", "едс менеджер", "ads manager", "рекламный кабинет", "рекламный менеджер"] }
+]

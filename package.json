@@ -1,0 +1,22 @@
+{
+  "name": "offline-foreman",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop window and agent for local AI models: reads a project, edits files, runs checks and compares the report with the facts.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tools/run-tests.js"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "electron": "^45.0.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.4.299"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Minison434/offline-foreman.git"
+  }
+}

@@ -1,0 +1,61 @@
+✖ login trims (2.553055ms)
+✖ adds (two) numbers (slow) (0.617677ms)
+▶ outer
+  ✖ inner (x) (1.762241ms)
+  ✔ ok one (0.356195ms)
+✖ outer (3.403008ms)
+✔ passes (0.176054ms)
+﹣ skipped (0.196184ms) # SKIP
+⚠ todo one (0.411087ms) # TODO
+ℹ tests 8
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 1
+ℹ duration_ms 784.388266
+
+✖ failing tests:
+
+test at test/auth.test.js:2:1
+✖ login trims (2.553055ms)
+  AssertionError [ERR_ASSERTION]: ' a ' == 'a'
+      at TestContext.<anonymous> (/proj/test/auth.test.js:2:34)
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ' a ',
+    expected: 'a',
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/auth.test.js:3:1
+✖ adds (two) numbers (slow) (0.617677ms)
+  AssertionError [ERR_ASSERTION]: 1 == 2
+      at TestContext.<anonymous> (/proj/test/auth.test.js:3:48)
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/auth.test.js:4:38
+✖ inner (x) (1.762241ms)
+  AssertionError [ERR_ASSERTION]: boom
+      at TestContext.<anonymous> (/proj/test/auth.test.js:4:69)
+      at TestContext.<anonymous> (/proj/test/auth.test.js:4:38)
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/auth.test.js:7:1
+⚠ todo one (0.411087ms) # TODO
+  Error: x
+      at TestContext.<anonymous> (/proj/test/auth.test.js:7:48)

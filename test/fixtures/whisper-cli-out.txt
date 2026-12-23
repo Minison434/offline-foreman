@@ -1,0 +1,14 @@
+whisper_init_from_file_with_params_no_gpu: loading model from '/opt/voice/ggml-small-q5_1.bin'
+whisper_init_with_params_no_gpu: use gpu    = 0
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+system_info: n_threads = 4 / 8 | AVX = 1 | AVX2 = 1 | FMA = 1 | F16C = 1 | NEON = 0 | BLAS = 0 |
+main: processing 'C:\Users\x\AppData\Local\Temp\wav.wav' (48000 samples, 3.0 sec), 4 threads, 1 processors, lang = ru, task = transcribe, timestamps = 1
+
+[00:00:00.000 --> 00:00:02.480]   эй, открой блокнот
+[00:00:02.480 --> 00:00:02.960]   [BLANK_AUDIO]
+[00:00:02.960 --> 00:00:03.000]   [МУЗЫКА]
+[00:00:03.000 --> 00:00:04.200]   ёлка растёт
+
+whisper_print_timings:     load time =   212.37 ms
+whisper_print_timings:   total time =  1433.92 ms

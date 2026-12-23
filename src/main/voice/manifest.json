@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "dir": "%LOCALAPPDATA%/LocalAIHub/voice",
+  "items": [
+    {
+      "name": "whisper-bin-x64.zip",
+      "file": "whisper-bin-x64.zip",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/v1.7.6/whisper-bin-x64.zip",
+      "size": 3675974,
+      "sha256": "0d2eca299c248f965bd0341bcb219db4b433c7f0c0ce2200d4df85765e8156a9",
+      "license": "MIT",
+      "source": "github.com/ggml-org/whisper.cpp",
+      "kind": "engine",
+      "note": "распаковать tar -xf в dir/whisper (там whisper-cli.exe, whisper-server.exe)",
+      "files": {
+        "whisper-server.exe": "27dd0e748809b42f8cf4e3aba5e405cd7eeefe04f454d5892bd4ea6e6362a2e9",
+        "whisper-cli.exe": "b7c6dc2e999a80bc2d23cd4c76701211f392ae55d5cabdf0d45eb2ca4faf09af",
+        "whisper.dll": "bbeceed370799687a363244edc583bac3dc5d472f5bd14691a26f22c7e710bb8",
+        "ggml.dll": "f91ef57cfd6d2f07a5fc33e5dca114b3dc3abe8495f47b46dfbe178d6d775c37",
+        "ggml-base.dll": "e912e19071c32d673a81de4aab058d36328cc6b0c59c75889a0ba4c65fd6a4e6",
+        "ggml-cpu.dll": "341ed96e2520ef9b44509f18b5ac4f60d171e47a6c55ab390d704ea7b06ae617",
+        "SDL2.dll": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677"
+      }
+    },
+    {
+      "name": "ggml-large-v3-turbo-q5_0.bin",
+      "file": "ggml-large-v3-turbo-q5_0.bin",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin",
+      "size": 574041195,
+      "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+      "license": "MIT",
+      "source": "huggingface.co/ggerganov/whisper.cpp",
+      "kind": "model",
+      "note": "модель Whisper large-v3-turbo, квантование q5_0"
+    },
+    {
+      "name": "ggml-small-q5_1.bin",
+      "file": "ggml-small-q5_1.bin",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin",
+      "size": 190085487,
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "license": "MIT",
+      "source": "huggingface.co/ggerganov/whisper.cpp",
+      "kind": "model",
+      "note": "модель Whisper small, квантование q5_1"
+    }
+  ]
+}

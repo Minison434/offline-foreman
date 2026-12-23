@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'">
+<title>OfflineForeman</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div id="app">
+
+  <aside id="side">
+    <div class="brand"><span class="brandmark"></span><span>OfflineForeman</span></div>
+    <button id="newchat" class="new" type="button" data-i18n="nav.newchat">+ New chat</button>
+    <input id="chatsearch" type="search" data-i18n-ph="chats.search" placeholder="Search chats (Ctrl+K)">
+    <nav>
+      <button id="tab-chat" class="tab active" type="button"><span class="navicon" aria-hidden="true">✎</span><span data-i18n="nav.chat">Chat</span></button>
+      <button id="tab-models" class="tab" type="button"><span class="navicon" aria-hidden="true">◈</span><span data-i18n="nav.models">Models</span></button>
+      <button id="tab-memory" class="tab" type="button"><span class="navicon" aria-hidden="true">▦</span><span data-i18n="nav.memory">Memory</span></button>
+      <button id="tab-skills" class="tab" type="button"><span class="navicon" aria-hidden="true">✦</span><span data-i18n="nav.skills">Skills</span></button>
+    </nav>
+    <div class="sec" data-i18n="nav.chats">Chats</div>
+    <ul id="chats"><li class="empty" data-i18n="chats.none">No saved chats yet</li></ul>
+    <div class="sidefoot">
+      <div id="status" class="status" data-i18n="status.checking">checking…</div>
+      <button id="tab-security" class="tab" type="button"><span class="navicon" aria-hidden="true">⚙</span><span data-i18n="nav.settings">Settings</span><span id="secdot" class="riskdot" hidden></span></button>
+      <button id="lang" class="langbtn" type="button" data-i18n="lang.switch" data-i18n-title="lang.title">RU</button>
+    </div>
+  </aside>
+
+  <section id="center">
+    <div class="topbar"><span id="title" data-i18n="chat.title">New chat</span><span id="voiceplate" class="vplate" hidden></span><button id="voicemic" class="vmic" type="button" hidden data-i18n-title="voice.mic" title="Microphone">●</button></div>
+    <div id="railbar" hidden><span id="railtext"></span><button id="rexpand" class="rtoggle" type="button" data-i18n-title="right.expand" title="Expand panel">‹</button></div>
+    <main>
+      <section id="view-chat">
+        <div id="log"></div>
+        <div id="welcome">
+          <div class="wlogo"></div>
+          <h1 data-i18n="welcome.title">What can I help with?</h1>
+          <p data-i18n="welcome.sub">Everything runs on your computer with local models.</p>
+          <div id="welcomechips">
+            <button type="button" class="wchip" data-i18n="welcome.ex1" data-fill-key="welcome.ex1">Explain how a hash table works</button>
+            <button type="button" class="wchip" data-i18n="welcome.ex2" data-fill-key="welcome.ex2">Write a function and tests for it</button>
+            <button type="button" class="wchip" data-i18n="welcome.ex3" data-fill-key="welcome.ex3">/mission build a small todo command-line app</button>
+            <button type="button" class="wchip" data-i18n="welcome.ex4" data-fill-key="welcome.ex4">Search the web and write a short report</button>
+          </div>
+          <div class="wkeys" data-i18n="welcome.keys">/ commands · + attach a file or picture · Ctrl+K search chats · Ctrl+N new chat</div>
+        </div>
+      </section>
+
+      <section id="view-models" hidden>
+        <div class="head-row"><h2 data-i18n="models.title">Local models</h2><button id="killall" class="kill quiet" type="button" data-i18n="models.killall">Kill all models</button></div>
+        <p class="hint" data-i18n="models.hint">Start loads a model into memory and keeps it there.</p>
+        <div class="msgline"><span id="agentmsg"></span></div>
+        <div id="cloud-box" class="cloudbox">
+          <div class="title" data-i18n="cloud.title">Cloud model by API key</div>
+          <div class="desc" data-i18n="cloud.desc">Paste the key: the provider is recognised, the models are fetched and appear in the list below with a Chat button.</div>
+          <div class="cloud-controls">
+            <select id="cloud-provider"></select>
+            <input id="cloud-url" type="text" autocomplete="off" spellcheck="false" hidden data-i18n-ph="cloud.urlph" placeholder="/v1">
+            <input id="cloud-key" type="password" autocomplete="off" spellcheck="false" data-i18n-ph="cloud.ph" placeholder="API key">
+            <button id="cloud-save" data-i18n="cloud.save">Connect</button>
+            <button id="cloud-clear" data-i18n="cloud.clear">Disconnect</button>
+          </div>
+          <div class="desc" id="cloud-state"></div>
+        </div>
+        <ul id="models"></ul>
+      </section>
+
+      <section id="view-memory" hidden>
+        <h2 data-i18n="memory.title">Project memory</h2>
+        <p class="hint" data-i18n="memory.hint">The project keeps notes of decisions and a task list. The manager gets the notes that match each request, so work can go on across chats. Chats are saved as logs. You can edit everything here.</p>
+        <div id="msemantic" class="hint"><span id="msemantictext"></span> <button id="msemantictest" type="button" data-i18n="memory.semTest">Check</button></div>
+        <div class="actions">
+          <label for="mproject" data-i18n="memory.project">Project</label>
+          <select id="mproject"></select>
+          <input id="mnewproject" type="text" maxlength="40" data-i18n-ph="memory.newPh" placeholder="new-project">
+          <button id="mswitch" type="button" data-i18n="memory.switch">Switch / create</button>
+          <span id="mmsg"></span>
+        </div>
+        <h3 class="grp" data-i18n="memory.notes">Notes (devlog)</h3>
+        <ul id="mnotes"></ul>
+        <div class="actions">
+          <select id="mnotekind"><option value="decision"></option><option value="fact"></option><option value="preference"></option><option value="result"></option></select>
+          <input id="mnotetext" type="text" maxlength="400" data-i18n-ph="memory.notePh" placeholder="A decision, a fact or a rule to remember">
+          <button id="mnoteadd" type="button" data-i18n="memory.addNote">Add note</button>
+        </div>
+        <h3 class="grp" data-i18n="memory.tasks">Tasks</h3>
+        <ul id="mtasks"></ul>
+        <h3 class="grp" data-i18n="memory.chats">Chat logs</h3>
+        <ul id="mchats"></ul>
+        <h3 data-i18n="journal.title">Changes made by the project agent</h3>
+        <p class="hint" data-i18n="journal.hint">Every file the project agent wrote, with the task and your request behind it. Undo puts the file back as it was.</p>
+        <ul id="mjournal"></ul>
+        <pre id="mchatview" hidden></pre>
+      </section>
+
+      <section id="view-skills" hidden>
+        <h2 data-i18n="skills.title">Skills</h2>
+        <p class="hint" data-i18n="skills.hint">A skill is a set of instructions for a worker. The manager reads the descriptions and picks one that fits the request. You can switch skills off, edit them, and add your own.</p>
+        <div id="skillproblems" class="problems" hidden></div>
+        <ul id="skills"></ul>
+        <h3 data-i18n="skills.learnTitle">Teach OfflineForeman a new ability</h3>
+        <p class="hint" data-i18n="skills.learnHint">Describe what it should learn. It drafts a skill, tests it on its own sample requests, and keeps it only if the tests pass.</p>
+        <div class="actions">
+          <input id="learndesc" type="text" maxlength="1500" data-i18n-ph="skills.learnPh" placeholder="for example: turn meeting notes into a task list">
+          <button id="learn" type="button" data-i18n="skills.learn">Teach</button>
+          <span id="learnmsg"></span>
+        </div>
+        <div class="actions">
+          <input id="newskillname" type="text" maxlength="40" data-i18n-ph="skills.newPh" placeholder="new-skill-name">
+          <button id="newskill" type="button" data-i18n="skills.new">New skill</button>
+          <span id="skillmsg"></span>
+        </div>
+        <div id="skilleditor" hidden>
+          <h3 id="skilltitle"></h3>
+          <textarea id="skilltext" rows="16" spellcheck="false"></textarea>
+          <div class="actions">
+            <button id="skillsave" type="button" data-i18n="skills.save">Save skill</button>
+            <button id="skillclose" type="button" data-i18n="skills.close">Close</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer id="composer">
+      <button id="jump" type="button" hidden title="Latest">↓</button>
+      <div id="slashmenu" hidden></div>
+      <div id="directbar" hidden><span id="directtext"></span><button id="directoff" type="button" data-i18n-title="direct.off" title="Back to the manager">✕</button></div>
+      <div id="attachments" hidden></div>
+      <input id="filepick" type="file" multiple hidden>
+      <form id="chatform">
+        <button id="attach" type="button" class="iconbtn" data-i18n-title="attach.title" title="Attach a file or a picture">＋</button>
+        <textarea id="input" rows="2" data-i18n-ph="chat.placeholder" placeholder="Describe the task"></textarea>
+        <button id="stop" type="button" data-i18n="chat.stop" hidden>Stop</button>
+        <button id="send" type="submit" data-i18n="chat.send">Send</button>
+      </form>
+      <div id="inputbar">
+        <label id="autonomylabel"><span data-i18n="auto.label">Autonomy</span>
+          <select id="autonomy">
+            <option value="auto" data-i18n="auto.auto">Auto: tasks and plans run on their own</option>
+            <option value="ask" data-i18n="auto.ask">Ask: each task waits for Run</option>
+            <option value="plan" data-i18n="auto.plan">Plan only: nothing is carried out</option>
+          </select>
+        </label>
+        <div id="inputhint" data-i18n="chat.hint">Do not paste passwords or keys. Enter sends</div>
+      </div>
+    </footer>
+  </section>
+
+  <aside id="right">
+    <div class="rhead"><button id="rcollapse" class="rtoggle" type="button" data-i18n-title="right.collapse" title="Collapse panel">›</button></div>
+    <section class="card">
+      <h3><span data-i18n="board.title">Board</span> <span class="sub" data-i18n="board.sub">models and agents, live</span></h3>
+      <div id="board"></div>
+    </section>
+    <section class="card">
+      <h3 data-i18n="machine.title">Machine</h3>
+      <div id="machine"><span class="muted">…</span></div>
+    </section>
+    <section class="card" id="ctxcard" hidden>
+      <h3 data-i18n="ctx.title">Context</h3>
+      <div id="ctx"></div>
+    </section>
+  </aside>
+
+  <dialog id="settingsdlg" aria-labelledby="settitle">
+    <nav id="setnav" role="tablist" aria-orientation="vertical"></nav>
+    <div class="setmain">
+      <input id="setsearch" class="setsearch" type="search" data-i18n-ph="set.search" placeholder="Search settings">
+      <div class="sethead">
+        <h2 id="settitle"></h2>
+        <button id="setclose" class="setclose" type="button">×</button>
+      </div>
+      <div id="problems" class="problems" hidden></div>
+      <div id="settings" role="tabpanel"></div>
+      <div class="setfoot">
+        <span class="hint"><span data-i18n="sec.file">File:</span> <code id="file"></code></span>
+        <span id="saved" aria-live="polite"></span>
+        <button id="reset" type="button" data-i18n="set.resetSection">Restore safe values for this section</button>
+      </div>
+    </div>
+    <div id="sampholder" hidden>
+        <section id="view-samples" hidden>
+          <h2 data-i18n="samp.title">Voice samples</h2>
+          <div class="actions"><button id="tab-samples" type="button" data-i18n="nav.samples">Voice samples</button></div>
+          <p class="hint" data-i18n="samp.hint">Recording your voice for the wake-word model. Nothing is recorded until you press Record.</p>
+          <div class="actions"><button id="samp-start" type="button" data-i18n="samp.start">Start (needs consent)</button></div>
+          <div id="samp-body" hidden>
+            <p id="samp-count"></p>
+            <ul id="samp-list"></ul>
+            <div class="actions">
+              <button id="samp-delall" type="button" data-i18n="samp.deleteAll">Delete all samples</button>
+              <button id="samp-exit" type="button" data-i18n="samp.exit">Exit the mode</button>
+            </div>
+          </div>
+          <p id="samp-status" class="hint"></p>
+        </section>
+    </div>
+  </dialog>
+</div>
+<script src="i18n.js"></script>
+<script src="steps.js"></script>
+<script src="errtext.js"></script>
+<script src="statusgate.js"></script>
+<script src="jumpvis.js"></script>
+<script src="plural.js"></script>
+<script src="dropundo.js"></script>
+<script src="markdown.js"></script>
+<script src="commands.js"></script>
+<script src="board.js"></script>
+<script src="setsave.js"></script>
+<script src="setsections.js"></script>
+<script src="themepick.js"></script>
+<script src="setnav.js"></script>
+<script src="modelview.js"></script>
+<script src="voice-samples.js"></script>
+<script src="voice.js"></script>
+<script src="voice-ui.js"></script>
+<script src="imagesize.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
