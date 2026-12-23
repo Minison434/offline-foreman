@@ -79,6 +79,8 @@ npm ci
 npm start
 ```
 
+The first `npm start` downloads Electron, so you need internet for it once.
+
 ### Connect llama.cpp or Strata
 
 1. Start the server yourself. For llama.cpp, for example:
