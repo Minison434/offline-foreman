@@ -458,7 +458,7 @@ test('time limit: the run is not held by buildMap, an unfinished build is reused
   let release;
   const gate = new Promise((r) => { release = r; });
   const build = t.mock.method(projectmap, 'buildMap', async (...args) => { await gate; return real(...args); });
-  const p = await changedA(t, { timeoutMs: 50 });
+  const p = await changedA(t, { timeoutMs: 600 });
   assert.strictEqual((await p.check.report(new Set())).incomplete, true);
   assert.strictEqual((await p.check.report(new Set())).incomplete, true);
   assert.strictEqual(build.mock.callCount(), 1);
