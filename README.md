@@ -120,7 +120,7 @@ To let the application start the server for you, set **Start the model server wi
 | Project agent may run the test command | off | runs your test command |
 | Command that starts Strata / stops Strata | empty | optional start and stop of the server |
 
-Settings and history are stored in the `data` folder next to the application. Voice files, if you download them, are stored in `%LOCALAPPDATA%\LocalAIHub\voice`.
+Settings and history are stored in the `data` folder next to the application. Voice files, if you download them, are stored in `%LOCALAPPDATA%\OfflineForeman\voice`.
 
 ## Safety
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "dir": "%LOCALAPPDATA%/LocalAIHub/voice",
+  "dir": "%LOCALAPPDATA%/OfflineForeman/voice",
   "items": [
     {
       "name": "whisper-bin-x64.zip",

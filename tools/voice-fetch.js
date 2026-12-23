@@ -25,7 +25,7 @@ const ALLOWED_HOSTS = new Set([
 const MAX_REDIRECTS = 5;
 
 function defaultDir() {
-  if (process.env.LOCALAPPDATA) return path.join(process.env.LOCALAPPDATA, 'LocalAIHub', 'voice');
+  if (process.env.LOCALAPPDATA) return path.join(process.env.LOCALAPPDATA, 'OfflineForeman', 'voice');
   return path.join(os.homedir(), '.local-ai-hub-voice');
 }
 

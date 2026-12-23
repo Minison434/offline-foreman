@@ -29,3 +29,15 @@ The real application, real models (gemma4:12b), test data folders. Only harmless
 4. **Long messages:** the "Longest prompt" protection (200 000) is below the attachment limit (400 000). Either raise it or offer "attach a file" for big inputs.
 5. **Shared outside-request folder:** any local program can create request files that appear on the board and receive Stop. Low risk; could be limited to files written by the shared client (a signature or a per-session token).
 6. **When packaging the app:** keep the Electron version current and set the Electron fuses that fit (the run-as-Node mode is used by the test runner, so that fuse must stay on or the runner must move to a bundled Node).
+
+## State of the open items on 2026-12-23
+Checked by reading the current code; the stress tests above were not repeated.
+
+| Item | State |
+|---|---|
+| 1. Isolation of model-written code | Open. There is no virtual machine or separate user. Tests and scripts are off by default; keep them off for data you cannot lose. |
+| 2. Confirmation of notes from attached material | Open. |
+| 3. Encryption of chat logs | Open. Only the cloud key is stored encrypted. |
+| 4. Longest prompt below the attachment limit | Open. The limit can be changed in Settings. |
+| 5. Shared outside-request folder | Off by default: the folder is empty in Settings, so nothing is read. The weak spot remains if you set a folder. |
+| 6. Packaging | Not applicable yet: no packaged build is published. |
